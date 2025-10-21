@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import kitchenImage from "@assets/generated_images/Modern_kitchen_renovation_showcase_28f72148.png";
@@ -9,6 +11,8 @@ import restaurantImage from "@assets/generated_images/Restaurant_commercial_reno
 import bedroomImage from "@assets/generated_images/Modern_bedroom_renovation_96d6f311.png";
 
 export default function Portfolio() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [filter, setFilter] = useState<"all" | "residential" | "commercial">("all");
 
   const projects = [
@@ -55,9 +59,14 @@ export default function Portfolio() {
     : projects.filter(p => p.category === filter);
 
   return (
-    <section id="portfolio" className="py-16 md:py-24 bg-background">
+    <section id="portfolio" className="py-16 md:py-24 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
+        <motion.div 
+          className="text-center mb-12 md:mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6" data-testid="text-portfolio-title">
             Our Portfolio
           </h2>
@@ -88,28 +97,35 @@ export default function Portfolio() {
               Commercial
             </Button>
           </div>
-        </div>
+        </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {filteredProjects.map((project, index) => (
-            <Card key={index} className="overflow-hidden hover-elevate transition-transform hover:-translate-y-1" data-testid={`card-project-${index}`}>
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  data-testid={`img-project-${index}`}
-                />
-              </div>
-              <div className="p-4 md:p-6">
-                <h3 className="font-heading text-lg md:text-xl font-semibold mb-2" data-testid={`text-project-title-${index}`}>
-                  {project.title}
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground" data-testid={`text-project-description-${index}`}>
-                  {project.description}
-                </p>
-              </div>
-            </Card>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
+            >
+              <Card className="overflow-hidden hover-elevate transition-all duration-300 hover:-translate-y-1" data-testid={`card-project-${index}`}>
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    data-testid={`img-project-${index}`}
+                  />
+                </div>
+                <div className="p-4 md:p-6">
+                  <h3 className="font-heading text-lg md:text-xl font-semibold mb-2" data-testid={`text-project-title-${index}`}>
+                    {project.title}
+                  </h3>
+                  <p className="text-sm md:text-base text-muted-foreground" data-testid={`text-project-description-${index}`}>
+                    {project.description}
+                  </p>
+                </div>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

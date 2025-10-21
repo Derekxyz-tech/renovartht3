@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/Luxury_renovated_living_room_hero_571caadf.png";
 
@@ -19,13 +20,30 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-4 md:mb-6" data-testid="text-hero-title">
+        <motion.h1 
+          className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground mb-4 md:mb-6" 
+          data-testid="text-hero-title"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           Transform Your Space with RenovArt
-        </h1>
-        <p className="text-lg sm:text-xl md:text-2xl text-primary-foreground/95 mb-8 md:mb-10 max-w-3xl mx-auto" data-testid="text-hero-subtitle">
+        </motion.h1>
+        <motion.p 
+          className="text-lg sm:text-xl md:text-2xl text-primary-foreground/95 mb-8 md:mb-10 max-w-3xl mx-auto" 
+          data-testid="text-hero-subtitle"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        >
           Haiti's premier renovation firm bringing exceptional craftsmanship and creative vision to every project in Port-au-Prince
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        </motion.p>
+        <motion.div 
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+        >
           <Button
             size="lg"
             onClick={() => scrollToSection("portfolio")}
@@ -43,7 +61,7 @@ export default function Hero() {
           >
             Contact Us
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
